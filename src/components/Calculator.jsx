@@ -15,6 +15,7 @@ const Calculator = () => {
 
   const handleButtonClick = (value) => {
     if (!isNaN(value)) {
+      // If number is pressed
       if (justEvaluated) {
         setCurrent(value);
         setJustEvaluated(false);
@@ -22,11 +23,13 @@ const Calculator = () => {
         setCurrent((prev) => prev + value);
       }
     } else if (value === "C") {
+      // Clear all
       setCurrent("");
       setPrevious("");
       setOperator(null);
       setJustEvaluated(false);
     } else if (value === "=") {
+      // Evaluate expression
       if (current === "" || previous === "" || operator === null) return;
 
       const a = parseFloat(previous);
@@ -55,6 +58,14 @@ const Calculator = () => {
       setOperator(null);
       setJustEvaluated(true);
     } else {
+      // Operator clicked
+
+      // ✅ If user changes operator before entering second number
+      if (current === "" && previous !== "") {
+        setOperator(value);
+        return;
+      }
+
       if (current === "") return;
 
       if (previous !== "" && operator !== null && !justEvaluated) {
@@ -90,7 +101,7 @@ const Calculator = () => {
   return (
     <div
       className={`
-        bg-gray-100 p-4 rounded-xl w-[320px] mx-auto mt-19 shadow-2xl
+        bg-gray-100 dark:bg-gray-800 p-4 rounded-xl w-[320px] mx-auto mt-19 shadow-2xl
         transition-transform duration-700 ease-out
         ${animate ? "opacity-100 scale-100" : "opacity-0 scale-90"}
       `}
